@@ -1,0 +1,53 @@
+﻿<Window x:Class="Pr4_Gordov.WPF.Views.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Маркетплейс GMWOG — История заказов" Height="560" Width="860"
+        WindowStartupLocation="CenterOwner"
+        Style="{StaticResource BaseWindowStyle}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="175"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource DarkSlateBrush}" Padding="18,12">
+            <DockPanel>
+                <TextBlock Text="История заказов" FontSize="18" FontWeight="Bold" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock Text="Сортировка по дате:" VerticalAlignment="Center" Foreground="#CBD5E1" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="SortCombo" Style="{StaticResource SlateComboBoxStyle}" Width="165" Height="28" SelectionChanged="SortCombo_SelectionChanged">
+                        <ComboBoxItem Content="Сначала новые" IsSelected="True"/>
+                        <ComboBoxItem Content="Сначала старые"/>
+                    </ComboBox>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <DataGrid x:Name="OrdersGrid" Grid.Row="1" Style="{StaticResource SlateDataGridStyle}"
+                  AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                  SelectionChanged="OrdersGrid_SelectionChanged" Margin="16,14,16,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="65"/>
+                <DataGridTextColumn Header="Дата оформления" Binding="{Binding OrderDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="135"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="135"/>
+                <DataGridTextColumn Header="Получение" Binding="{Binding DeliveryType}" Width="145"/>
+                <DataGridTextColumn Header="Адрес / ПВЗ" Binding="{Binding DeliveryAddress}" Width="*"/>
+                <DataGridTextColumn Header="Итого" Binding="{Binding TotalCost, StringFormat={}{0:N2} ₽}" Width="110"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Grid.Row="2" Text="Детализация состава выбранного заказа:" FontWeight="Bold" FontSize="14.5" Margin="16,2,16,6"/>
+
+        <DataGrid x:Name="OrderItemsGrid" Grid.Row="3" Style="{StaticResource SlateDataGridStyle}"
+                  AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" Margin="16,0,16,16">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Товар" Binding="{Binding ProductTitle}" Width="*"/>
+                <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="100"/>
+                <DataGridTextColumn Header="Цена на момент покупки" Binding="{Binding UnitPrice, StringFormat={}{0:N2} ₽}" Width="175"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding TotalPrice, StringFormat={}{0:N2} ₽}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

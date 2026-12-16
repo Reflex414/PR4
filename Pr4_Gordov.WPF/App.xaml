@@ -1,0 +1,13 @@
+﻿<Application x:Class="Pr4_Gordov.WPF.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svc="clr-namespace:Pr4_Gordov.WPF.Services">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles/AppStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <svc:ProductImageConverter x:Key="ProductImageConverter"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
