@@ -1,0 +1,68 @@
+﻿<Window x:Class="Pr4_Gordov.WPF.Views.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Маркетплейс GMWOG — Товар" Height="540" Width="480"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Style="{StaticResource BaseWindowStyle}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource DarkSlateBrush}" Padding="18,12">
+            <TextBlock x:Name="HeaderTitleText" Text="Добавление товара" FontSize="18" FontWeight="Bold" Foreground="#FFFFFF"/>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource SlateCardStyle}" Margin="16,14,16,10" Padding="14">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="0,0,8,0">
+                    <TextBlock Text="Название товара:" FontWeight="SemiBold"/>
+                    <TextBox x:Name="TitleBox" Style="{StaticResource SlateTextBoxStyle}" Height="30" Margin="0,3,0,10"/>
+
+                    <TextBlock Text="Категория:" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="CategoryCombo" Style="{StaticResource SlateComboBoxStyle}" DisplayMemberPath="Name" SelectedValuePath="Id" Height="30" Margin="0,3,0,10"/>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Цена (₽):" FontWeight="SemiBold"/>
+                            <TextBox x:Name="PriceBox" Style="{StaticResource SlateTextBoxStyle}" Height="30" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="На складе:" FontWeight="SemiBold"/>
+                            <TextBox x:Name="StockBox" Style="{StaticResource SlateTextBoxStyle}" Height="30" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="В упаковке:" FontWeight="SemiBold"/>
+                            <TextBox x:Name="PackageBox" Style="{StaticResource SlateTextBoxStyle}" Height="30" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Файл изображения (Images/):" FontWeight="SemiBold"/>
+                    <TextBox x:Name="ImageBox" Style="{StaticResource SlateTextBoxStyle}" Height="30" Margin="0,3,0,10"/>
+
+                    <TextBlock Text="Описание:" FontWeight="SemiBold"/>
+                    <TextBox x:Name="DescriptionBox" Style="{StaticResource SlateTextBoxStyle}" Height="74" TextWrapping="Wrap"
+                             AcceptsReturn="True" VerticalContentAlignment="Top" Padding="8,6" Margin="0,3,0,10"/>
+
+                    <CheckBox x:Name="IsAvailableCheck" Content="Товар доступен для покупки" IsChecked="True" Margin="0,0,0,6"/>
+
+                    <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Margin="0,0,0,6" Visibility="Collapsed"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="16,0,16,16">
+            <Button Content="Отмена" Style="{StaticResource SecondaryButtonStyle}" Width="95" Height="32" Margin="0,0,10,0" Click="Cancel_Click"/>
+            <Button Content="Сохранить" Style="{StaticResource AccentButtonStyle}" Width="115" Height="32" Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
