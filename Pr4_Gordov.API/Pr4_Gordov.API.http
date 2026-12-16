@@ -1,0 +1,22 @@
+@Pr4_Gordov.API_HostAddress = http://127.0.0.1:5213
+
+### Каталог товаров (публичный доступ)
+GET {{Pr4_Gordov.API_HostAddress}}/api/products
+Accept: application/json
+
+### Фильтрация и сортировка
+GET {{Pr4_Gordov.API_HostAddress}}/api/products?categoryId=2&sortBy=price_desc
+Accept: application/json
+
+### Список ПВЗ
+GET {{Pr4_Gordov.API_HostAddress}}/api/pickup-points
+Accept: application/json
+
+### Вход в систему
+POST {{Pr4_Gordov.API_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "login": "ivanov",
+  "password": "user123"
+}
